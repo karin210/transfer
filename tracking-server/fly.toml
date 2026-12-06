@@ -1,0 +1,38 @@
+# Fly.io config for the tracking Socket.io server.
+# Set `app` to your Fly app name (fly launch --no-deploy writes one) and
+# `primary_region` to the region closest to your drivers.
+
+app = 'transferencia-tracking'
+primary_region = 'iad'
+
+[env]
+  PORT = '8080'
+  # The URL(s) the Nuxt app is served from, comma-separated.
+  ALLOWED_ORIGINS = 'https://your-nuxt-app.example.com'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Open WebSockets count as connections, so the machine only stops when
+  # no driver or customer is connected.
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'connections'
+    soft_limit = 1000
+    hard_limit = 1200
+
+  [[http_service.checks]]
+    grace_period = '10s'
+    interval = '30s'
+    method = 'GET'
+    path = '/health'
+    timeout = '5s'
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1

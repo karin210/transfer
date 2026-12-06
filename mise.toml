@@ -1,0 +1,3 @@
+# Nuxt 4.7 needs Node ^24.15; the tracking server runs .ts files natively, which needs Node 24.
+[tools]
+node = "24.15"

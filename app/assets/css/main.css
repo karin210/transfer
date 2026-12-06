@@ -1,0 +1,40 @@
+:root {
+  --color-background: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  /* Deep teal: the brand colour, also used for the vehicle marker and its trail. */
+  --color-primary: #0f766e;
+  --color-secondary: #e2e8f0;
+  --color-tertiary: #5b21b6;
+  --color-status-ok: #15803d;
+  --color-status-warning: #b45309;
+  --color-status-error: #b91c1c;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+
+  --radius: 0.5rem;
+  --focus-ring: 3px solid var(--color-tertiary);
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}

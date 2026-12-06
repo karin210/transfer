@@ -1,0 +1,16 @@
+{
+  // Node 24 runs src/*.ts directly (type stripping), so tsc only type-checks.
+  // erasableSyntaxOnly keeps us to the TypeScript syntax Node can strip.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src"]
+}
